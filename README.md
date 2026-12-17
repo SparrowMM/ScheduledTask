@@ -1,6 +1,6 @@
 # ScheduledTask
 
-四个可复用的 Codex Skill，涵盖 TODO 工具优化、aiems TODO 子任务、Mac 桌面归档和菜单栏与程序坞的自动隐藏。项目和机器相关的值在调用时传入。
+五个可复用的 Codex Skill，涵盖 TODO 工具优化、aiems TODO 子任务、Mac 桌面归档、菜单栏与程序坞的自动隐藏，以及逐项整理程序坞。项目和机器相关的值在调用时传入。
 
 | Skill | 使用场景 | 原任务节奏（北京时间） |
 | --- | --- | --- |
@@ -8,6 +8,7 @@
 | [`$todo-batch-schedule`](.agents/skills/todo-batch-schedule/SKILL.md) | 复用项目执行聊天，每轮处理一项明确委托的子任务，同一上游累计三项推送，远端验证后逐项勾选 | 每 25 分钟 |
 | [`$mac-desktop-archive`](.agents/skills/mac-desktop-archive/SKILL.md) | 在当前 Mac 上按文件类型整理桌面顶层，截图按月归档 | 每月 1 日 10:00 |
 | [`$mac-auto-hide`](.agents/skills/mac-auto-hide/SKILL.md) | 分别查看、设置或恢复 Mac 顶部菜单栏和程序坞的自动隐藏状态 | 按需执行 |
+| [`$mac-dock-review`](.agents/skills/mac-dock-review/SKILL.md) | 逐项确认 Mac 程序坞里的固定应用、文件夹和最近使用开关 | 按需执行 |
 
 ## 安装和调用
 
@@ -31,6 +32,9 @@
 - 菜单栏和程序坞
 
   `$mac-auto-hide 帮我自动隐藏顶部菜单栏和底部程序坞，记下原来的设置，方便之后恢复。`
+- 逐项整理程序坞
+
+  `$mac-dock-review 帮我精简 Dock，一个个跟我确认，我来判断开关。`
 
 沿用 aiems 的批量推送流程时，可将下面的命令作为项目测试配置，按改动范围执行。
 
