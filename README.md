@@ -1,18 +1,19 @@
 # ScheduledTask
 
-三个可复用的 Codex Skill，来自 TODO 工具优化、aiems TODO 子任务和每月整理桌面。原任务的执行规则已写入对应 Skill，项目和机器相关的值在调用时传入。
+四个可复用的 Codex Skill，涵盖 TODO 工具优化、aiems TODO 子任务、Mac 桌面归档和菜单栏与程序坞的自动隐藏。项目和机器相关的值在调用时传入。
 
 | Skill | 使用场景 | 原任务节奏（北京时间） |
 | --- | --- | --- |
 | [`$todo-review-schedule`](.agents/skills/todo-review-schedule/SKILL.md) | 每轮新开项目执行聊天，处理一项带「让AI做」标签的子任务，交付 AI 审核，累计三项推送 | 每 20 分钟 |
 | [`$todo-batch-schedule`](.agents/skills/todo-batch-schedule/SKILL.md) | 复用项目执行聊天，每轮处理一项明确委托的子任务，同一上游累计三项推送，远端验证后逐项勾选 | 每 25 分钟 |
 | [`$mac-desktop-archive`](.agents/skills/mac-desktop-archive/SKILL.md) | 在当前 Mac 上按文件类型整理桌面顶层，截图按月归档 | 每月 1 日 10:00 |
+| [`$mac-auto-hide`](.agents/skills/mac-auto-hide/SKILL.md) | 分别查看、设置或恢复 Mac 顶部菜单栏和程序坞的自动隐藏状态 | 按需执行 |
 
 ## 安装和调用
 
 克隆本仓库后，在仓库中打开 Codex 即可调用。要在另一个项目中使用，将所需的完整 Skill 目录复制或链接到该项目的 `.agents/skills/`。要让本机所有项目可用，放到 `~/.agents/skills/`。同一个 Skill 选一个安装位置即可。[Codex Skill 搜索路径](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
-先在目标项目手动试跑一轮。要定期运行，再在 Codex 中为对应聊天建立定时任务，保存调用提示和项目参数，并按需要设定频率。TODO 调度需要能使用 Codex 的项目和聊天工具，并让本机执行聊天访问已登录的工作台。桌面归档需要当前 Mac 的桌面读写权限。
+先在目标项目手动试跑一轮。要定期运行，再在 Codex 中为对应聊天建立定时任务，保存调用提示和项目参数，并按需要设定频率。TODO 调度需要能使用 Codex 的项目和聊天工具，并让本机执行聊天访问已登录的工作台。桌面归档需要当前 Mac 的桌面读写权限。调整菜单栏和程序坞时，macOS 可能要求执行工具获得自动化或辅助功能权限。
 
 ## 调用示例
 
@@ -27,6 +28,9 @@
 - 桌面归档
 
   `$mac-desktop-archive 在本机整理桌面，归档到桌面下的「桌面归档」。`
+- 菜单栏和程序坞
+
+  `$mac-auto-hide 帮我自动隐藏顶部菜单栏和底部程序坞，记下原来的设置，方便之后恢复。`
 
 沿用 aiems 的批量推送流程时，可将下面的命令作为项目测试配置，按改动范围执行。
 
